@@ -1,0 +1,550 @@
+
+/* TalentSpread Production Portal - Red Theme */
+
+:root {
+    --ts-bg: #07080a;
+    --ts-surface: rgba(18, 19, 23, .78);
+    --ts-surface-strong: #111216;
+    --ts-text: #f5f5f7;
+    --ts-muted: #a1a1aa;
+    --ts-red: #fc6464;
+    --ts-red-deep: #b25660;
+    --ts-blue-glow: rgba(35, 105, 255, .19);
+    --ts-orange-glow: rgba(255, 112, 45, .13);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ts-text);
+    background: var(--ts-bg) !important;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    font-family: "Instrument Sans", "Red Hat Text", system-ui, sans-serif;
+}
+
+/* 1. Ambient Radial Glow */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 12% 18%, var(--ts-blue-glow), transparent 34%),
+        radial-gradient(ellipse at 86% 72%, var(--ts-orange-glow), transparent 34%),
+        radial-gradient(ellipse at 55% 5%, rgba(255, 65, 85, .07), transparent 28%);
+    filter: blur(65px);
+    animation: tsAmbientDrift 18s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .2;
+    background-image: radial-gradient(rgba(255,255,255,.12) .55px, transparent .55px);
+    background-size: 5px 5px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+@keyframes tsAmbientDrift {
+    0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+    50% { transform: translate3d(2%, 2%, 0) scale(1.08); }
+    100% { transform: translate3d(-1%, 3%, 0) scale(1.12); }
+}
+
+.portal-blink {
+    animation: portalBlink 1s steps(2, start) infinite;
+}
+
+@keyframes portalBlink {
+    to { visibility: hidden; }
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(8, 9, 12, .82) !important;
+    border-color: rgba(255,255,255,.09) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar-brand .badge {
+    background: linear-gradient(135deg, #ff7777, #b83e50) !important;
+    color: white !important;
+    box-shadow: 0 0 20px rgba(252,100,100,.28);
+}
+
+.navbar .text-warning {
+    color: var(--ts-red) !important;
+}
+
+.navbar .nav-link {
+    color: #b9bac2;
+    border-radius: 9px;
+    padding: .55rem .8rem !important;
+    transition: color .25s ease, background .25s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #fff;
+    background: rgba(252,100,100,.10);
+}
+
+/* 2. Glassmorphism + 3. Mouse Following Red Ambient Spotlight */
+.card {
+    --mx: 50%;
+    --my: 50%;
+    --spotlight-color: transparent;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--ts-text);
+
+    background:
+        radial-gradient(
+            circle 180px at var(--mx) var(--my),
+            var(--spotlight-color),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(27,28,34,.88),
+            rgba(13,14,18,.84)
+        ) !important;
+
+    border: 1px solid rgba(255,255,255,.10) !important;
+    border-radius: 17px !important;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,.16);
+
+    backdrop-filter: blur(17px);
+    -webkit-backdrop-filter: blur(17px);
+
+    transition:
+        background .25s ease,
+        transform .38s cubic-bezier(.2,.8,.2,1),
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+/* 4. Moving Glass Reflection */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -120% -70%;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        115deg,
+        transparent 42%,
+        rgba(255,255,255,.025) 46%,
+        rgba(255,255,255,.14) 50%,
+        rgba(255,255,255,.025) 54%,
+        transparent 58%
+    );
+
+    transform: translateX(-55%) rotate(8deg);
+    animation: tsGlassReflection 9s ease-in-out infinite;
+}
+
+@keyframes tsGlassReflection {
+    0%, 18% { transform: translateX(-55%) rotate(8deg); }
+    68%, 100% { transform: translateX(55%) rotate(8deg); }
+}
+
+/* 5. Rotating Neon Border */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1.25px;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: conic-gradient(
+        from var(--ts-beam-angle, 0deg),
+        transparent 0deg,
+        transparent 278deg,
+        rgba(252,100,100,.12) 300deg,
+        #fc6464 326deg,
+        #ffd0d0 338deg,
+        #fc6464 348deg,
+        transparent 360deg
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: .72;
+    animation: tsNeonRotate 7s linear infinite;
+}
+
+@property --ts-beam-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes tsNeonRotate {
+    to { --ts-beam-angle: 360deg; }
+}
+
+.card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 6. Hover Animation */
+.card:hover {
+    --spotlight-color: rgba(252, 100, 100, .20);
+
+    transform: translateY(-6px) scale(1.012);
+    border-color: rgba(252,100,100,.48) !important;
+
+    box-shadow:
+        0 0 0 1px rgba(252,100,100,.08),
+        0 0 17px rgba(252,70,80,.15),
+        0 0 38px rgba(252,70,80,.11),
+        0 18px 42px rgba(0,0,0,.34);
+}
+
+.card .card-footer {
+    background: rgba(7,8,10,.34) !important;
+    border-color: rgba(255,255,255,.09) !important;
+}
+
+#home > .card:first-child {
+    border-color: rgba(255,255,255,.15) !important;
+    box-shadow:
+        0 20px 65px rgba(0,0,0,.35),
+        0 0 35px rgba(35,105,255,.08);
+}
+
+#home > .card:first-child::after {
+    opacity: .95;
+}
+
+#home > .card:first-child .card-body {
+    text-shadow: 0 3px 24px rgba(0,0,0,.7);
+}
+
+/* Buttons */
+.btn-warning,
+.btn-warning:focus {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--ts-red);
+    --bs-btn-border-color: var(--ts-red);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #ed5058;
+    --bs-btn-hover-border-color: #ed5058;
+    --bs-btn-active-bg: #d94750;
+    --bs-btn-active-border-color: #d94750;
+    box-shadow: 0 0 18px rgba(252,100,100,.16);
+}
+
+.btn-outline-secondary,
+.btn-outline-light {
+    --bs-btn-color: #d7d7dd;
+    --bs-btn-border-color: rgba(255,255,255,.2);
+    --bs-btn-hover-bg: rgba(255,255,255,.10);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-border-color: rgba(255,255,255,.4);
+}
+
+.btn {
+    border-radius: 9px;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Text and Forms */
+.text-warning {
+    color: var(--ts-red) !important;
+}
+
+.text-secondary {
+    color: var(--ts-muted) !important;
+}
+
+.border-secondary {
+    border-color: rgba(255,255,255,.12) !important;
+}
+
+.bg-dark {
+    background-color: rgba(15,16,20,.72) !important;
+}
+
+.form-control,
+.form-select {
+    background-color: rgba(12,13,17,.8) !important;
+    border-color: rgba(255,255,255,.14) !important;
+    color: #f5f5f7 !important;
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: rgba(252,100,100,.65) !important;
+    box-shadow: 0 0 0 .2rem rgba(252,100,100,.12) !important;
+}
+
+.badge.text-bg-warning {
+    background: var(--ts-red) !important;
+    color: white !important;
+}
+
+footer {
+    background: rgba(8,9,12,.55);
+    border-color: rgba(255,255,255,.1) !important;
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+    .navbar .navbar-nav {
+        justify-content: flex-start !important;
+    }
+
+    .navbar .nav-link {
+        padding: .4rem .55rem !important;
+        font-size: .85rem;
+    }
+
+    #home > .card:first-child,
+    #productionPortalCarousel {
+        min-height: 330px !important;
+    }
+
+    #home > .card:first-child .card-body {
+        min-height: 330px !important;
+    }
+}
+
+/* Instagram-style collapsible desktop sidebar — exact match to User Portal reference */
+.min-w-0 { min-width: 0; }
+.portal-content-wrap { min-width: 0; }
+.portal-sidebar,
+.portal-mobile-bar,
+.bottom-nav {
+    font-family: "Inter", sans-serif;
+}
+.portal-sidebar {
+    background: rgba(8, 9, 12, .96);
+    border-color: rgba(255, 255, 255, .09) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 1035;
+}
+.portal-sidebar-divider { border-color: #282a2c !important; }
+.portal-brand-link,
+.portal-mobile-brand,
+.portal-logout-link {
+    text-decoration: none !important;
+}
+.portal-brand-badge {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #fc6464, #b25660);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(252, 100, 100, .28);
+}
+.ts-portal-logo {
+    height: 30px;
+    width: auto;
+    max-width: 46px;
+    object-fit: contain;
+    display: block;
+}
+.ts-portal-logo-sm {
+    height: 26px;
+    max-width: 40px;
+}
+.portal-brand-sub { color: #b25660; }
+.portal-identity-card {
+    background: rgba(16, 17, 17, .9);
+    border-color: #282a2c !important;
+}
+.portal-avatar-circle {
+    background-color: #18191a;
+    border-color: #282a2c !important;
+    color: #f5f5f7;
+}
+.portal-identity-name,
+.portal-mobile-title { color: #f5f5f7; }
+.portal-identity-sub,
+.portal-logout-link { color: #a6a6aa; }
+.portal-logout-link:hover { color: #f5f5f7; }
+.portal-mobile-bar {
+    background: rgba(8, 9, 12, .94);
+    border-color: rgba(255, 255, 255, .09) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+.portal-mobile-icon-btn {
+    background-color: #18191a;
+    border-color: #282a2c;
+    color: #f5f5f7;
+}
+.portal-mobile-icon-btn:hover {
+    background-color: #313133;
+    border-color: #313133;
+    color: #f5f5f7;
+}
+.bottom-nav {
+    background: rgba(8, 9, 12, .96);
+    border-color: rgba(255, 255, 255, .09) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 1030;
+}
+.transition-state {
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.side-link,
+.bottom-link {
+    color: #a6a6aa;
+    text-decoration: none !important;
+}
+.side-link:hover,
+.bottom-link:hover {
+    background-color: #101111;
+    color: #f5f5f7;
+}
+.side-link.active,
+.bottom-link.active {
+    background-color: #fc6464 !important;
+    color: #fff !important;
+}
+.bottom-link.active { border-radius: 6px; }
+@media (max-width: 991.98px) {
+    .portal-content-wrap { padding-bottom: 4.5rem; }
+}
+@media (min-width: 992px) {
+    .portal-sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh !important;
+        max-height: 100vh;
+        width: 76px;
+        padding-left: .75rem !important;
+        padding-right: .75rem !important;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: width .22s cubic-bezier(.2, .75, .25, 1), box-shadow .22s ease;
+    }
+    .portal-content-wrap {
+        margin-left: 76px;
+        width: calc(100% - 76px);
+    }
+    .portal-sidebar .sidebar-label,
+    .portal-sidebar .portal-identity-meta,
+    .portal-sidebar .portal-identity-actions {
+        opacity: 0;
+        max-width: 0;
+        max-height: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity .15s ease, max-width .2s ease;
+    }
+    .portal-sidebar .portal-brand-link,
+    .portal-sidebar .side-link {
+        justify-content: center;
+        gap: 0 !important;
+        padding-left: .65rem !important;
+        padding-right: .65rem !important;
+    }
+    .portal-sidebar .side-link > svg { flex-shrink: 0; }
+    .portal-sidebar .portal-identity-card {
+        padding: .5rem !important;
+        align-items: center;
+        gap: 0 !important;
+    }
+    .portal-sidebar:hover,
+    .portal-sidebar:focus-within,
+    .portal-sidebar.is-expanded {
+        width: 256px;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        box-shadow: 16px 0 44px rgba(0, 0, 0, .62);
+    }
+    .portal-sidebar:hover .sidebar-label,
+    .portal-sidebar:focus-within .sidebar-label,
+    .portal-sidebar.is-expanded .sidebar-label {
+        opacity: 1;
+        max-width: 180px;
+        max-height: 3rem;
+        pointer-events: auto;
+    }
+    .portal-sidebar:hover .portal-identity-meta,
+    .portal-sidebar:focus-within .portal-identity-meta,
+    .portal-sidebar.is-expanded .portal-identity-meta {
+        opacity: 1;
+        max-width: 160px;
+        max-height: 3rem;
+        pointer-events: auto;
+    }
+    .portal-sidebar:hover .portal-identity-actions,
+    .portal-sidebar:focus-within .portal-identity-actions,
+    .portal-sidebar.is-expanded .portal-identity-actions {
+        opacity: 1;
+        max-width: 100%;
+        max-height: 2.5rem;
+        margin-top: .25rem;
+        padding-top: .35rem;
+        pointer-events: auto;
+    }
+    .portal-sidebar:hover .portal-brand-link,
+    .portal-sidebar:focus-within .portal-brand-link,
+    .portal-sidebar.is-expanded .portal-brand-link,
+    .portal-sidebar:hover .side-link,
+    .portal-sidebar:focus-within .side-link,
+    .portal-sidebar.is-expanded .side-link {
+        justify-content: flex-start;
+        gap: .75rem !important;
+        padding-left: .85rem !important;
+        padding-right: .85rem !important;
+    }
+    .portal-sidebar:hover .portal-identity-card,
+    .portal-sidebar:focus-within .portal-identity-card,
+    .portal-sidebar.is-expanded .portal-identity-card {
+        padding: .85rem !important;
+        align-items: stretch;
+        gap: .5rem !important;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .card:hover,
+    .btn:hover {
+        transform: none;
+    }
+}

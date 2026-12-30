@@ -1,0 +1,14 @@
+# Block all direct web access to database schema, docs, and migration files.
+# Apache 2.4+
+# This file only works when Apache AllowOverride permits access-control directives
+# (AuthConfig for Require, Limit for the 2.2 fallback, or All). Verify a direct
+# request returns HTTP 403; otherwise add a server-level deny rule (see README.md).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+# Apache 2.2 fallback
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

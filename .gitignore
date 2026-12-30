@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies (install via npm if needed)
+node_modules/
+
+# User-uploaded runtime media (do not commit private user files)
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# Database dumps & local backups (keep database/schema and database/migrations)
+database_*.sql
+*_dump.sql
+*.sql.gz
+*.bak
+*.backup
+*backup*/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.swp
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
